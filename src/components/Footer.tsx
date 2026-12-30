@@ -19,9 +19,17 @@ export function Footer() {
                 {SITE.name}
               </span>
             </Link>
-            <p className="text-sm text-white/85 font-medium">
-              Powered by {SITE.poweredBy}
-            </p>
+            <div className="flex items-center gap-3">
+              <img
+                src={SITE.poweredByLogo}
+                alt={`${SITE.poweredBy} logo`}
+                className="w-10 h-10 rounded-sm bg-white p-0.5 object-contain shrink-0"
+              />
+              <div className="text-xs leading-snug">
+                <span className="block text-white/60">Powered by</span>
+                <span className="text-sm text-white/90 font-medium">{SITE.poweredBy}</span>
+              </div>
+            </div>
             <p className="text-xs text-white/70 leading-relaxed">
               India-wide environmental information portal and technical consultancy covering
               approvals, EPR, waste management, testing, and pollution control engineering.

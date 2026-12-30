@@ -31,6 +31,8 @@ export interface EcosystemPlatform {
   focusAreas: string[];
   ctaLabel: string;
   iconKey: EcosystemIconKey;
+  logoSrc?: string;
+  logoStyle?: 'square' | 'square-dark' | 'wide-light' | 'wide-dark';
   tags: EcosystemTag[];
   tier: 'parent' | 'core' | 'specialist';
   accentColor: string;
@@ -55,6 +57,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['Industrial Waste Operations', 'SWM & BWG Compliance', 'Statutory Advisory'],
     ctaLabel: 'Visit A2Z Waste Solutions',
     iconKey: 'building',
+    logoSrc: '/assets/aistudio/image_185331df.png',
+    logoStyle: 'square',
     tags: ['corporate', 'swm', 'waste'],
     tier: 'parent',
     accentColor: '#0F2238',
@@ -71,6 +75,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['Recycling Solutions', 'Circular Economy Infrastructure', 'Waste Advisory'],
     ctaLabel: 'Visit Nyanvi EcoClean',
     iconKey: 'globe',
+    logoSrc: '/assets/aistudio/image_73a70902.png',
+    logoStyle: 'square-dark',
     tags: ['corporate', 'waste', 'epr', 'scrap'],
     tier: 'parent',
     accentColor: '#14452F',
@@ -87,6 +93,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['EPR Registration', 'PIBO Compliance', 'Annual Returns'],
     ctaLabel: 'Visit EPR Bazaar',
     iconKey: 'layers',
+    logoSrc: '/assets/aistudio/image_6abeb6a6.png',
+    logoStyle: 'wide-light',
     tags: ['epr', 'plastic', 'metal', 'credit-trading', 'waste'],
     tier: 'core',
     accentColor: '#14452F',
@@ -103,6 +111,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['Digital Scrap Collection', 'Industrial Non-Hazardous Scrap', 'Material Recycling'],
     ctaLabel: 'Visit Scrapline',
     iconKey: 'recycle',
+    logoSrc: '/assets/aistudio/image_a0ef7f76.png',
+    logoStyle: 'wide-dark',
     tags: ['scrap', 'waste', 'metal', 'plastic'],
     tier: 'core',
     accentColor: '#1D5B42',
@@ -119,6 +129,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['Compostable Packaging', 'CPCB Certification Support', 'EPR Alignment'],
     ctaLabel: 'Visit Compostables.in',
     iconKey: 'leaf',
+    logoSrc: '/assets/aistudio/image_236747da.png',
+    logoStyle: 'square',
     tags: ['compostable', 'plastic', 'epr', 'swm'],
     tier: 'core',
     accentColor: '#2B6E4A',
@@ -135,6 +147,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['Aluminium, Copper & Zinc', 'Metal Scrap EPR', 'Target Readiness'],
     ctaLabel: 'Visit NFM Portal',
     iconKey: 'cog',
+    logoSrc: '/assets/aistudio/image_402d4c5d.png',
+    logoStyle: 'wide-light',
     tags: ['metal', 'epr', 'scrap'],
     tier: 'specialist',
     accentColor: '#17324F',
@@ -151,6 +165,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['Category I–IV Packaging', 'PIBO & PWP Support', 'Plastic Returns'],
     ctaLabel: 'Visit Plastic EPR Hub',
     iconKey: 'package',
+    logoSrc: '/assets/aistudio/image_402d4c5d.png',
+    logoStyle: 'wide-light',
     tags: ['plastic', 'epr', 'waste'],
     tier: 'specialist',
     accentColor: '#17324F',
@@ -167,6 +183,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['EPR Credit Exchange', 'Recycler Certificates', 'Multi-Stream Coverage'],
     ctaLabel: 'Visit Credit Platform',
     iconKey: 'repeat',
+    logoSrc: '/assets/aistudio/image_402d4c5d.png',
+    logoStyle: 'wide-light',
     tags: ['credit-trading', 'epr', 'plastic', 'metal'],
     tier: 'specialist',
     accentColor: '#0F2238',
@@ -183,6 +201,8 @@ export const ECOSYSTEM_PLATFORMS: EcosystemPlatform[] = [
     focusAreas: ['SWM Compliance', 'Bulk Waste Generators', 'Waste Planning'],
     ctaLabel: 'Visit SWM Platform',
     iconKey: 'trash',
+    logoSrc: '/assets/aistudio/image_402d4c5d.png',
+    logoStyle: 'wide-light',
     tags: ['swm', 'waste', 'compostable'],
     tier: 'specialist',
     accentColor: '#14452F',

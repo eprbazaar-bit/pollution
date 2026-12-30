@@ -2,6 +2,7 @@ export const SITE = {
   name: 'Pollution Consultants',
   shortName: 'Pollution Consultants',
   poweredBy: 'A2Z Waste Management Solutions',
+  poweredByLogo: '/assets/aistudio/image_185331df.png',
   domain: 'pollutionconsultants.in',
   baseUrl: 'https://pollutionconsultants.in',
   whatsappDisplay: '+91 7439103014',

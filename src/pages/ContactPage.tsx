@@ -171,10 +171,17 @@ export function ContactPage() {
                 </div>
               </div>
 
-              <div className="pt-4 border-t border-[#EFF3F1] text-xs text-[#5E6E68]">
-                <p className="font-semibold text-[#0F2238]">{SITE.name}</p>
-                <p className="mt-0.5">Powered by {SITE.poweredBy}</p>
-                <p className="mt-0.5">{SITE.domain}</p>
+              <div className="pt-4 border-t border-[#EFF3F1] flex items-center gap-3 text-xs text-[#5E6E68]">
+                <img
+                  src={SITE.poweredByLogo}
+                  alt={`${SITE.poweredBy} logo`}
+                  className="w-11 h-11 rounded-sm bg-white border border-[#DDE4E0] p-0.5 object-contain shrink-0"
+                />
+                <div>
+                  <p className="font-semibold text-[#0F2238]">{SITE.name}</p>
+                  <p className="mt-0.5">Powered by {SITE.poweredBy}</p>
+                  <p className="mt-0.5">{SITE.domain}</p>
+                </div>
               </div>
             </div>
           </div>

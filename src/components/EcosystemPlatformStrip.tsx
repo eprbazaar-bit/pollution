@@ -58,13 +58,43 @@ export function EcosystemCard({
     <article className="group border border-[#DDE4E0] bg-white p-5 sm:p-6 flex flex-col justify-between hover:border-[#14452F] motion-surface">
       <div>
         <div className="flex items-start justify-between gap-3 mb-4">
-          <div className="flex items-center gap-3 min-w-0">
-            <div
-              className="w-10 h-10 shrink-0 rounded-sm border border-[#DDE4E0] bg-[#F7F9F8] flex items-center justify-center text-[#14452F] group-hover:bg-[#0F2238] group-hover:text-white group-hover:border-[#0F2238] motion-surface"
-              aria-hidden="true"
-            >
-              <EcosystemIcon iconKey={platform.iconKey} className="w-5 h-5" />
-            </div>
+          <div
+            className={
+              platform.logoStyle === 'wide-dark' || platform.logoStyle === 'wide-light'
+                ? 'flex flex-col items-start gap-2.5 min-w-0'
+                : 'flex items-center gap-3 min-w-0'
+            }
+          >
+            {platform.logoSrc ? (
+              <div
+                className={
+                  platform.logoStyle === 'wide-dark'
+                    ? 'h-11 max-w-[180px] shrink-0 rounded-sm bg-black border border-[#0F2238] px-2.5 py-1 flex items-center justify-center overflow-hidden'
+                    : platform.logoStyle === 'wide-light'
+                      ? 'h-12 max-w-[170px] shrink-0 rounded-sm bg-white border border-[#DDE4E0] px-2 py-1 flex items-center justify-center overflow-hidden'
+                      : platform.logoStyle === 'square-dark'
+                        ? 'w-12 h-12 shrink-0 rounded-sm bg-[#0F2238] border border-[#0F2238] p-1 flex items-center justify-center overflow-hidden'
+                        : 'w-11 h-11 shrink-0 rounded-sm border border-[#DDE4E0] bg-white overflow-hidden flex items-center justify-center'
+                }
+              >
+                <img
+                  src={platform.logoSrc}
+                  alt={`${platform.name} logo`}
+                  className={
+                    platform.logoStyle === 'wide-dark' || platform.logoStyle === 'wide-light'
+                      ? 'h-full w-auto max-w-full object-contain'
+                      : 'w-full h-full object-contain'
+                  }
+                />
+              </div>
+            ) : (
+              <div
+                className="w-10 h-10 shrink-0 rounded-sm border border-[#DDE4E0] bg-[#F7F9F8] flex items-center justify-center text-[#14452F] group-hover:bg-[#0F2238] group-hover:text-white group-hover:border-[#0F2238] motion-surface"
+                aria-hidden="true"
+              >
+                <EcosystemIcon iconKey={platform.iconKey} className="w-5 h-5" />
+              </div>
+            )}
             <div className="min-w-0">
               <p className="text-[11px] font-semibold text-[#14452F] truncate">
                 {platform.categoryLabel}

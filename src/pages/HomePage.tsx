@@ -580,10 +580,19 @@ export function HomePage() {
 
                 <div className="pt-2 space-y-2">
                   <p className="text-xs font-semibold text-[#0F2238]">Operating Identity &amp; Office</p>
-                  <p className="text-sm text-[#4A5A54]">
-                    {SITE.name} ({SITE.domain})
-                  </p>
-                  <p className="text-xs text-[#5E6E68]">Powered by {SITE.poweredBy}</p>
+                  <div className="flex items-center gap-3">
+                    <img
+                      src={SITE.poweredByLogo}
+                      alt={`${SITE.poweredBy} logo`}
+                      className="w-11 h-11 rounded-sm bg-white border border-[#DDE4E0] p-0.5 object-contain shrink-0"
+                    />
+                    <div>
+                      <p className="text-sm text-[#4A5A54]">
+                        {SITE.name} ({SITE.domain})
+                      </p>
+                      <p className="text-xs text-[#5E6E68]">Powered by {SITE.poweredBy}</p>
+                    </div>
+                  </div>
                   <a
                     href={SITE.mailtoHref}
                     className="inline-flex items-center gap-2 text-sm font-medium text-[#14452F] hover:underline underline-offset-4 pt-1"

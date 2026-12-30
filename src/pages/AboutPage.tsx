@@ -69,12 +69,21 @@ export function AboutPage() {
               <SafeImage mediaKey="labTesting" className="aspect-[4/3] w-full" />
             </div>
             <div className="bg-[#F7F9F8] border border-[#DDE4E0] p-6 space-y-3">
-              <h3 className="text-base font-semibold text-[#0F2238]">Brand Attribution</h3>
-              <p className="text-sm text-[#4A5A54] leading-relaxed">
-                <strong>{SITE.name}</strong> ({SITE.domain}) operates as an initiative powered by{' '}
-                <strong>{SITE.poweredBy}</strong>, serving industrial, commercial, and
-                institutional facilities across India.
-              </p>
+              <div className="flex items-start gap-3.5">
+                <img
+                  src={SITE.poweredByLogo}
+                  alt={`${SITE.poweredBy} logo`}
+                  className="w-14 h-14 rounded-sm bg-white border border-[#DDE4E0] p-0.5 object-contain shrink-0"
+                />
+                <div className="space-y-1.5">
+                  <h3 className="text-base font-semibold text-[#0F2238]">Brand Attribution</h3>
+                  <p className="text-sm text-[#4A5A54] leading-relaxed">
+                    <strong>{SITE.name}</strong> ({SITE.domain}) operates as an initiative powered by{' '}
+                    <strong>{SITE.poweredBy}</strong>, serving industrial, commercial, and
+                    institutional facilities across India.
+                  </p>
+                </div>
+              </div>
               <div className="text-xs text-[#4A5A54] space-y-1 pt-2 border-t border-[#DDE4E0]">
                 <p>
                   <strong className="text-[#0F2238]">Email:</strong>{' '}
