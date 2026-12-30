@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /data/
+
+Sitemap: https://pollutionconsultants.in/sitemap-index.xml
+Sitemap: https://pollutionconsultants.in/sitemap.xml

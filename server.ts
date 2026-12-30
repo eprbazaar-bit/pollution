@@ -105,7 +105,13 @@ function sanitizeText(value: unknown, maxLength: number): string {
 
 function getCanonicalOrigin(): string {
   const configured = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
-  if (configured && /^https?:\/\//i.test(configured)) return configured;
+  if (
+    configured &&
+    /^https?:\/\//i.test(configured) &&
+    !configured.includes('.run.app')
+  ) {
+    return configured;
+  }
   return SITE.baseUrl;
 }
 
@@ -626,12 +632,16 @@ async function startServer() {
   });
 
   // Dynamic robots.txt and quality-gated XML sitemaps for SEO crawlers
+  const SITEMAP_LASTMOD = '2026-12-30';
   const renderUrlsetXml = (origin: string, paths: string[]): string => {
     const uniquePaths = Array.from(new Set(paths));
     const urls = uniquePaths
-      .map((p) => `  <url><loc>${escapeHtmlAttr(`${origin}${p}`)}</loc></url>`)
+      .map(
+        (p) =>
+          `  <url>\n    <loc>${escapeHtmlAttr(`${origin}${p}`)}</loc>\n    <lastmod>${SITEMAP_LASTMOD}</lastmod>\n  </url>`
+      )
       .join('\n');
-    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>`;
+    return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`;
   };
 
   app.get('/robots.txt', (_req: Request, res: Response) => {
@@ -653,12 +663,15 @@ async function startServer() {
       '/sitemap-languages.xml',
     ];
     const entries = sitemaps
-      .map((p) => `  <sitemap><loc>${escapeHtmlAttr(`${origin}${p}`)}</loc></sitemap>`)
+      .map(
+        (p) =>
+          `  <sitemap>\n    <loc>${escapeHtmlAttr(`${origin}${p}`)}</loc>\n    <lastmod>${SITEMAP_LASTMOD}</lastmod>\n  </sitemap>`
+      )
       .join('\n');
     res
       .type('application/xml')
       .send(
-        `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>`
+        `<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${entries}\n</sitemapindex>\n`
       );
   });
 
