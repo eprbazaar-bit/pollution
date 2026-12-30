@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRight, ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { SERVICES } from '../data/services';
 import {
   KNOWLEDGE_ARTICLES,
@@ -578,12 +578,23 @@ export function HomePage() {
                   </p>
                 </div>
 
-                <div className="pt-2">
-                  <p className="text-xs font-semibold text-[#0F2238]">Operating Identity</p>
-                  <p className="text-sm text-[#4A5A54] mt-1">
+                <div className="pt-2 space-y-2">
+                  <p className="text-xs font-semibold text-[#0F2238]">Operating Identity &amp; Office</p>
+                  <p className="text-sm text-[#4A5A54]">
                     {SITE.name} ({SITE.domain})
                   </p>
                   <p className="text-xs text-[#5E6E68]">Powered by {SITE.poweredBy}</p>
+                  <a
+                    href={SITE.mailtoHref}
+                    className="inline-flex items-center gap-2 text-sm font-medium text-[#14452F] hover:underline underline-offset-4 pt-1"
+                  >
+                    <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                    <span>{SITE.email}</span>
+                  </a>
+                  <p className="flex items-start gap-2 text-xs text-[#4A5A54] leading-relaxed">
+                    <MapPin className="w-4 h-4 shrink-0 text-[#14452F] mt-0.5" aria-hidden="true" />
+                    <span>{SITE.addressFull}</span>
+                  </p>
                 </div>
               </div>
             </div>

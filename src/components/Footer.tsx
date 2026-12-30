@@ -1,4 +1,4 @@
-import { ArrowUpRight, MessageCircle, Phone } from 'lucide-react';
+import { ArrowUpRight, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import { getServicesByPillar, PILLARS } from '../data/catalog';
 import { STATE_LOCATIONS } from '../data/locations';
 import { buildWhatsAppUrl, SITE } from '../lib/site';
@@ -44,6 +44,17 @@ export function Footer() {
                 <Phone className="w-4 h-4 shrink-0 text-[#9DD5B8]" aria-hidden="true" />
                 <span>Call: {SITE.whatsappDisplay}</span>
               </a>
+              <a
+                href={SITE.mailtoHref}
+                className="flex items-center gap-2 text-sm font-medium text-white/85 hover:text-white motion-surface break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0 text-[#9DD5B8]" aria-hidden="true" />
+                <span>{SITE.email}</span>
+              </a>
+              <div className="flex items-start gap-2 text-xs text-white/75 leading-relaxed pt-1">
+                <MapPin className="w-4 h-4 shrink-0 text-[#9DD5B8] mt-0.5" aria-hidden="true" />
+                <span>{SITE.addressFull}</span>
+              </div>
             </div>
           </div>
 

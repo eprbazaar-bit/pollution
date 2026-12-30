@@ -1,4 +1,4 @@
-import { ArrowRight, ChevronDown, Info, MessageCircle, Phone } from 'lucide-react';
+import { ArrowRight, ChevronDown, Info, Mail, MapPin, MessageCircle, Phone } from 'lucide-react';
 import {
   buildLocalizedPath,
   getLanguageMeta,
@@ -189,6 +189,19 @@ export function LocalizedHubPage({
                     <Phone className="w-4 h-4" aria-hidden="true" />
                     {t.contactPage.callLabel}
                   </a>
+                </div>
+                <div className="pt-3 border-t border-white/15 space-y-2 text-xs text-white/80">
+                  <a
+                    href={SITE.mailtoHref}
+                    className="flex items-center gap-2 hover:text-white break-all"
+                  >
+                    <Mail className="w-3.5 h-3.5 text-[#9DD5B8] shrink-0" aria-hidden="true" />
+                    <span>{SITE.email}</span>
+                  </a>
+                  <p className="flex items-start gap-2 leading-relaxed">
+                    <MapPin className="w-3.5 h-3.5 text-[#9DD5B8] shrink-0 mt-0.5" aria-hidden="true" />
+                    <span>{SITE.addressFull}</span>
+                  </p>
                 </div>
               </div>
               <p className="text-xs text-[#5E6E68] leading-relaxed">

@@ -2,6 +2,8 @@ import { useState } from 'react';
 import {
   ArrowUpRight,
   Globe,
+  Mail,
+  MapPin,
   MessageCircle,
   Phone,
   ShieldCheck,
@@ -123,6 +125,29 @@ export function ContactPage() {
 
             <div className="bg-white border border-[#DDE4E0] p-6 space-y-5">
               <div className="flex items-start gap-3">
+                <Mail className="w-5 h-5 text-[#14452F] shrink-0 mt-0.5" aria-hidden="true" />
+                <div className="min-w-0">
+                  <h2 className="text-sm font-semibold text-[#0F2238]">Official Email</h2>
+                  <a
+                    href={SITE.mailtoHref}
+                    className="text-sm text-[#14452F] font-medium hover:underline underline-offset-4 mt-1 inline-block break-all"
+                  >
+                    {SITE.email}
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 pt-4 border-t border-[#EFF3F1]">
+                <MapPin className="w-5 h-5 text-[#14452F] shrink-0 mt-0.5" aria-hidden="true" />
+                <div>
+                  <h2 className="text-sm font-semibold text-[#0F2238]">Office Address</h2>
+                  <p className="text-sm text-[#4A5A54] mt-1 leading-relaxed">
+                    {SITE.addressFull}
+                  </p>
+                </div>
+              </div>
+
+              <div className="flex items-start gap-3 pt-4 border-t border-[#EFF3F1]">
                 <Globe className="w-5 h-5 text-[#14452F] shrink-0 mt-0.5" aria-hidden="true" />
                 <div>
                   <h2 className="text-sm font-semibold text-[#0F2238]">Coverage</h2>

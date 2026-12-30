@@ -75,6 +75,17 @@ export function AboutPage() {
                 <strong>{SITE.poweredBy}</strong>, serving industrial, commercial, and
                 institutional facilities across India.
               </p>
+              <div className="text-xs text-[#4A5A54] space-y-1 pt-2 border-t border-[#DDE4E0]">
+                <p>
+                  <strong className="text-[#0F2238]">Email:</strong>{' '}
+                  <a href={SITE.mailtoHref} className="text-[#14452F] hover:underline underline-offset-4">
+                    {SITE.email}
+                  </a>
+                </p>
+                <p>
+                  <strong className="text-[#0F2238]">Office:</strong> {SITE.addressFull}
+                </p>
+              </div>
               <div className="pt-2">
                 <ButtonLink to="/contact" variant="primary" size="md">
                   Connect With Our Team

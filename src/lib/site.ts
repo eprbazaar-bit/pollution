@@ -7,6 +7,16 @@ export const SITE = {
   whatsappDisplay: '+91 7439103014',
   whatsappDigits: '917439103014',
   telHref: 'tel:+917439103014',
+  email: 'info@pollutionconsultants.in',
+  mailtoHref: 'mailto:info@pollutionconsultants.in',
+  addressFull: '44, Park St, Mullick Bazar, Park Street area, Kolkata, West Bengal 700016',
+  address: {
+    streetAddress: '44, Park St, Mullick Bazar, Park Street area',
+    addressLocality: 'Kolkata',
+    addressRegion: 'West Bengal',
+    postalCode: '700016',
+    addressCountry: 'IN',
+  },
   coverageLabel: 'India-wide',
   emailPlaceholder: 'name@company.in',
 } as const;

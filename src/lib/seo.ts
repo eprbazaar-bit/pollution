@@ -45,6 +45,15 @@ const BASE_ORG_SCHEMA = {
   alternateName: 'PollutionConsultants.in',
   url: SITE.baseUrl,
   telephone: '+91-7439103014',
+  email: SITE.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: SITE.address.streetAddress,
+    addressLocality: SITE.address.addressLocality,
+    addressRegion: SITE.address.addressRegion,
+    postalCode: SITE.address.postalCode,
+    addressCountry: SITE.address.addressCountry,
+  },
   areaServed: {
     '@type': 'Country',
     name: 'India',
