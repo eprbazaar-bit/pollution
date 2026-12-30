@@ -126,9 +126,9 @@ export function resolveRouteSeo(pathname: string): RouteSeoMeta {
   // Phase 9: AEO & GEO Quick Answers, Definitions & Keyword Index
   if (cleanPath === '/search-guides') {
     return {
-      title: 'Quick Answers & Compliance Index – Pollution Consultants India',
+      title: 'PCB Certificate, CPCB & WBPCB Quick Answers – Pollution Consultants',
       description:
-        'Source-referenced direct answers on CTE vs CTO, EPR registration, Form V, SWM, hazardous waste, and monitoring for Indian industry.',
+        'Direct answers on Pollution Control Board (PCB) certificates, CPCB EPR registration, WBPCB Silpa Sathi, CTE vs CTO, Form V, SWM, and hazardous waste in India.',
       canonicalPath: '/search-guides',
       lang: 'en',
       jsonLd: {
@@ -136,9 +136,20 @@ export function resolveRouteSeo(pathname: string): RouteSeoMeta {
         '@graph': [
           {
             '@type': 'TechArticle',
-            headline: 'Quick Answers, Definitions & Compliance Index',
+            headline: 'Pollution, CPCB, WBPCB & PCB Certificate Quick Answers',
             description:
-              'Structured Indian environmental compliance definitions, eligibility rules, document checklists, and framework comparison.',
+              'Structured Indian environmental compliance definitions, PCB certificate workflows, eligibility rules, document checklists, and framework comparison.',
+            keywords: [
+              'Pollution',
+              'CPCB',
+              'WBPCB',
+              'PCB certificate',
+              'CTE',
+              'CTO',
+              'EPR registration',
+              'pollution control board certificate',
+            ],
+            inLanguage: 'en-IN',
             author: { '@type': 'Organization', name: EDITORIAL_REVIEW_INFO.author },
             reviewedBy: { '@type': 'Organization', name: EDITORIAL_REVIEW_INFO.reviewer },
             publisher: BASE_ORG_SCHEMA,
@@ -368,17 +379,21 @@ export function resolveRouteSeo(pathname: string): RouteSeoMeta {
 
   if (cleanPath === '/cpcb-spcb-wbpcb/cpcb') {
     return {
-      title: 'CPCB Guide & Official EPR Portals – Pollution Consultants India',
-      description: CPCB_INFO.summary.slice(0, 158),
+      title: 'CPCB Certificate, Guidelines & EPR Portals – Pollution Consultants',
+      description:
+        'Guide to Central Pollution Control Board (CPCB) certificates, EPR portals (Plastic, E-Waste, Battery, Tyre, Used Oil), compliance rules, and official links in India.',
       canonicalPath: '/cpcb-spcb-wbpcb/cpcb',
       jsonLd: {
         '@context': 'https://schema.org',
         '@graph': [
           {
             '@type': 'WebPage',
-            name: 'Central Pollution Control Board (CPCB) Directory Guide',
+            name: 'Central Pollution Control Board (CPCB) Certificate & EPR Guide',
+            inLanguage: 'en-IN',
+            dateModified: '2026-12-29',
             url: `${SITE.baseUrl}/cpcb-spcb-wbpcb/cpcb`,
             description: CPCB_INFO.summary,
+            about: BASE_ORG_SCHEMA,
           },
           {
             '@type': 'FAQPage',
@@ -397,18 +412,28 @@ export function resolveRouteSeo(pathname: string): RouteSeoMeta {
     const slug = cleanPath.slice('/cpcb-spcb-wbpcb/'.length);
     const board = getBoardBySlug(slug);
     if (board) {
+      const isWbpcb = board.slug === 'west-bengal';
       return {
-        title: `${board.acronym} – ${board.name} | Pollution Consultants`,
-        description: board.summary.slice(0, 158),
+        title: isWbpcb
+          ? 'WBPCB Certificate & Silpa Sathi Guide – West Bengal | Pollution Consultants'
+          : `${board.acronym} – ${board.name} | Pollution Consultants`,
+        description: isWbpcb
+          ? 'Complete WBPCB certificate guide for West Bengal: CTE, CTO, renewals, hazardous & biomedical waste, and Silpa Sathi filing for Kolkata, Howrah, and all districts.'
+          : board.summary.slice(0, 158),
         canonicalPath: `/cpcb-spcb-wbpcb/${board.slug}`,
         jsonLd: {
           '@context': 'https://schema.org',
           '@graph': [
             {
               '@type': 'WebPage',
-              name: `${board.name} (${board.acronym}) Compliance Guide`,
+              name: isWbpcb
+                ? 'WBPCB Certificate, CTE/CTO & Silpa Sathi Compliance Guide'
+                : `${board.name} (${board.acronym}) Compliance Guide`,
+              inLanguage: 'en-IN',
+              dateModified: '2026-12-29',
               url: `${SITE.baseUrl}/cpcb-spcb-wbpcb/${board.slug}`,
               description: board.summary,
+              about: BASE_ORG_SCHEMA,
             },
             {
               '@type': 'FAQPage',

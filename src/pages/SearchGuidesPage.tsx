@@ -26,12 +26,12 @@ export function SearchGuidesPage() {
               Reviewed Reference · Updated {EDITORIAL_REVIEW_INFO.lastUpdated}
             </p>
             <h1 className="text-3xl sm:text-5xl font-bold tracking-tight leading-tight">
-              Quick Answers, Definitions &amp; Compliance Index
+              Pollution, CPCB, WBPCB &amp; PCB Certificate Quick Answers
             </h1>
             <p className="mt-4 text-base text-white/80 leading-relaxed">
-              Structured, source-referenced answers for Indian manufacturers, importers, brand
-              owners, recyclers, and facility teams—covering consents, EPR, waste rules, testing,
-              and treatment plants.
+              Source-referenced AEO, SEO &amp; GEO guides for Indian manufacturers, importers, brand
+              owners, recyclers, and facility teams—covering PCB certificates, WBPCB Silpa Sathi,
+              CPCB EPR registrations, CTE/CTO, waste rules, and monitoring.
             </p>
           </div>
         </div>
@@ -159,6 +159,9 @@ export function SearchGuidesPage() {
                   <p className="mt-1.5 text-xs text-[#4A5A54] leading-relaxed">
                     {entry.directAnswer}
                   </p>
+                  <p className="mt-2 text-[11px] text-[#5E6E68]">
+                    Related: {entry.secondaryKeywords.join(' · ')}
+                  </p>
                 </div>
                 <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-[#14452F]">
                   Open guide <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
@@ -179,6 +182,11 @@ export function SearchGuidesPage() {
                 <strong>Author:</strong> {EDITORIAL_REVIEW_INFO.author} ·{' '}
                 <strong>Reviewer:</strong> {EDITORIAL_REVIEW_INFO.reviewer} ·{' '}
                 <strong>Last Updated:</strong> {EDITORIAL_REVIEW_INFO.lastUpdated}
+              </p>
+              <p>
+                <strong>Office:</strong> {EDITORIAL_REVIEW_INFO.office} ·{' '}
+                <strong>Email:</strong> {EDITORIAL_REVIEW_INFO.email} ·{' '}
+                <strong>Phone / WhatsApp:</strong> {EDITORIAL_REVIEW_INFO.phone}
               </p>
               <p>{EDITORIAL_REVIEW_INFO.note}</p>
             </div>

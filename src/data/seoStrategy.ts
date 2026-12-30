@@ -21,11 +21,42 @@ export const EDITORIAL_REVIEW_INFO = {
   author: 'Environmental Engineering & Compliance Editorial Team',
   reviewer: 'Technical Advisory Desk, Pollution Consultants',
   organization: 'Pollution Consultants (Powered by A2Z Waste Management Solutions)',
+  office: '44, Park St, Mullick Bazar, Park Street area, Kolkata, West Bengal 700016',
+  email: 'info@pollutionconsultants.in',
+  phone: '+91 7439103014',
   lastUpdated: 'December 2026',
   note: 'All regulatory explanations reflect published MoEFCC, CPCB, and SPCB/WBPCB/PCC frameworks verified as of December 2026. No government fees, statutory penalties, approvals, search rankings, or AI-answer placements are fabricated or guaranteed.',
 };
 
 export const HIGH_INTENT_KEYWORDS: KeywordStrategyEntry[] = [
+  {
+    keyword: 'PCB Certificate',
+    intent: 'Transactional / Filing',
+    secondaryKeywords: ['Pollution Control Board certificate', 'PCB NOC certificate India', 'consent certificate CTE CTO'],
+    targetPath: '/pollution-control-services/cte-and-cto',
+    directAnswer: 'In India, a "PCB certificate" refers to statutory Consent to Establish (CTE), Consent to Operate (CTO), or waste authorisation issued by your State Pollution Control Board (SPCB/WBPCB) or UT PCC.',
+  },
+  {
+    keyword: 'WBPCB Certificate',
+    intent: 'Transactional / Filing',
+    secondaryKeywords: ['WBPCB certificate online', 'Silpa Sathi PCB certificate', 'West Bengal pollution certificate'],
+    targetPath: '/cpcb-spcb-wbpcb/west-bengal',
+    directAnswer: 'West Bengal units apply for WBPCB CTE, CTO, renewal, and hazardous or biomedical waste certificates through the Silpa Sathi single-window portal linked to WBOCMMS.',
+  },
+  {
+    keyword: 'CPCB Certificate',
+    intent: 'Transactional / Filing',
+    secondaryKeywords: ['CPCB EPR certificate', 'CPCB registration certificate', 'CPCB compliance India'],
+    targetPath: '/cpcb-spcb-wbpcb/cpcb',
+    directAnswer: 'CPCB issues central registrations and EPR certificates across Plastic, E-Waste, Battery, Waste Tyre, Used Oil, and compostable product certification via official CPCB portals.',
+  },
+  {
+    keyword: 'Pollution Certificate India',
+    intent: 'Informational / Regulatory',
+    secondaryKeywords: ['pollution NOC for factory', 'pollution approval Red Orange Green', 'environmental certificate India'],
+    targetPath: '/search-guides#pcb-certificate',
+    directAnswer: 'Required pollution approvals depend on activity category (Red, Orange, Green, or White), waste stream, and state jurisdiction—covering site consents, authorisations, and central EPR where applicable.',
+  },
   {
     keyword: 'Pollution Consultant India',
     intent: 'Commercial / Advisory',
@@ -155,6 +186,59 @@ export const HIGH_INTENT_KEYWORDS: KeywordStrategyEntry[] = [
 ];
 
 export const AEO_DIRECT_ANSWERS: DirectAnswerBlock[] = [
+  {
+    id: 'pcb-certificate',
+    question: 'What is a PCB Certificate (Pollution Control Board Certificate) in India?',
+    shortAnswer:
+      'A PCB certificate commonly refers to the statutory Consent to Establish (CTE), Consent to Operate (CTO), or waste authorisation granted by a State Pollution Control Board (SPCB/WBPCB) or UT PCC under India’s Water and Air Acts.',
+    definition:
+      'Official written permission confirming an industrial, healthcare, commercial, or infrastructure facility meets prescribed environmental safeguards and emission/effluent standards.',
+    eligibility:
+      'Applies to Red, Orange, and Green category activities before setup (CTE) and before operation (CTO), plus facilities handling hazardous, biomedical, plastic, e-waste, or battery streams.',
+    documents: [
+      'Entity PAN, GST, CIN/Udyam, and authorised signatory proof',
+      'Land/lease deed, site layout plan, and process flow diagram',
+      'Water balance, ETP/STP scheme, and air emission/APCD details',
+      'Category justification, investment slab, and waste disposal details',
+    ],
+    sourceLabel: 'Central Pollution Control Board (CPCB)',
+    sourceUrl: 'https://cpcb.gov.in/',
+  },
+  {
+    id: 'wbpcb-certificate',
+    question: 'How do I apply for a WBPCB Certificate in West Bengal?',
+    shortAnswer:
+      'In West Bengal, businesses apply online for WBPCB CTE, CTO, renewals, amendments, and waste authorisations through the Silpa Sathi portal (silpasathi.wb.gov.in), which routes environmental filings to WBOCMMS.',
+    definition:
+      'Site-level environmental consent and authorisation issued by the West Bengal Pollution Control Board (WBPCB) for units across Kolkata, Howrah, Dankuni, Sankrail, Haldia, Durgapur, Asansol, Siliguri, and all districts.',
+    eligibility:
+      'Red, Orange, and Green category manufacturing units, workshops, warehouses with processing, hospitals, hotels, housing complexes, and bulk waste sites operating in West Bengal. White category units generally follow intimation rules.',
+    documents: [
+      'Trade licence / Udyam / CIN, PAN, and GST documents',
+      'Land ownership or registered lease deed & site map',
+      'Manufacturing process note, raw materials, and water/waste balance',
+      'Previous CTE/CTO order and lab monitoring reports (for renewals)',
+    ],
+    sourceLabel: 'West Bengal Pollution Control Board & Silpa Sathi',
+    sourceUrl: 'https://www.wbpcb.gov.in/',
+  },
+  {
+    id: 'cpcb-certificate',
+    question: 'What is a CPCB Certificate and how is it different from a state PCB certificate?',
+    shortAnswer:
+      'A CPCB certificate usually refers to central national registrations—such as EPR registration certificates (Plastic, E-Waste, Battery, Waste Tyre, Used Oil) or compostable product certification—whereas site-level factory CTE/CTO consents are issued by state SPCBs/WBPCB.',
+    definition:
+      'Centralised compliance registration or certification administered by the Central Pollution Control Board (CPCB) under the Ministry of Environment, Forest and Climate Change (MoEFCC).',
+    eligibility:
+      'Producers, Importers, and Brand Owners (PIBOs), registered recyclers/processors, and compostable packaging manufacturers placing covered products or packaging on the Indian market.',
+    documents: [
+      'PAN, GST, CIN/Udyam, and IEC (for importers)',
+      'Product/packaging material weight & category breakdown',
+      'Valid state SPCB/WBPCB CTO (mandatory for manufacturers and recyclers)',
+    ],
+    sourceLabel: 'CPCB Official EPR Portal',
+    sourceUrl: 'https://epr.cpcb.gov.in/',
+  },
   {
     id: 'cte-vs-cto',
     question: 'What is the difference between CTE and CTO in India?',
